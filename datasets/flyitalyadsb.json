@@ -1,0 +1,121 @@
+{
+  "slug": "flyitalyadsb",
+  "name": "FlyItalyADSB API",
+  "provider": {
+    "name": "FlyItalyADSB (Nesso Labs S.r.l.)",
+    "url": "https://flyitalyadsb.com",
+    "type": "community"
+  },
+  "summary": "Live ADS-B and MLAT aircraft positions from a worldwide community network, free key, commercial use allowed on every plan.",
+  "description": "Real-time aircraft state (position, altitude, speed, squawk, type, registration) by point and radius, box, ICAO address, callsign, registration, type, squawk or military flag. Also observed flights by airport, route or aircraft, and daily tracks. The data is unfiltered, and the same answers are served in the ADS-B Exchange v2 format on a second base URL.",
+  "category": "transport-mobility",
+  "tags": [
+    "aviation",
+    "adsb",
+    "mlat",
+    "aircraft",
+    "flights",
+    "tracking",
+    "real-time"
+  ],
+  "links": {
+    "homepage": "https://flyitalyadsb.com",
+    "docs": "https://flyitalyadsb.com/data/api/docs/",
+    "terms": "https://flyitalyadsb.com/terms/",
+    "openapi": "https://flyitalyadsb.com/openapi.json",
+    "signup": "https://flyitalyadsb.com/data/api/#api-key",
+    "source": "https://github.com/flyitalyadsb/adsb-api"
+  },
+  "api": {
+    "base_url": "https://api.flyitalyadsb.com",
+    "style": "rest",
+    "formats": [
+      "json"
+    ],
+    "auth": {
+      "type": "api_key",
+      "key_in": "header",
+      "key_name": "X-Api-Key",
+      "notes": "Free key by email, no credit card. Without a key the API answers 401 with a JSON body that says where to get one."
+    },
+    "cors": "any",
+    "rate_limit": {
+      "summary": "Free plan: 30 requests per minute and 300,000 per month per key, radius up to 500 km. Over the limit the API answers 429 or 403; nothing is billed.",
+      "requests": 30,
+      "per": "minute",
+      "scope": "key"
+    },
+    "pagination": "none"
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/v2/lat/{lat}/lon/{lon}/dist/{km}",
+      "summary": "Aircraft within a radius in kilometres"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/find/{text}",
+      "summary": "One aircraft by callsign, flight number, registration or ICAO address"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/mil",
+      "summary": "Aircraft flagged military"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/flights/airport/{code}",
+      "summary": "Departures or arrivals observed at an airport on one day"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/history/{icao}/{date}",
+      "summary": "One aircraft's track for one day"
+    },
+    {
+      "method": "GET",
+      "path": "/api/aircraft/v2/lat/{lat}/lon/{lon}/dist/{nm}",
+      "summary": "Same data in the ADS-B Exchange v2 format, radius in nautical miles"
+    }
+  ],
+  "example": {
+    "method": "GET",
+    "url": "https://api.flyitalyadsb.com/v2/lat/51.47/lon/-0.45/dist/25",
+    "response_excerpt": "{\"error\":\"missing API key: send it in the X-Api-Key header (on /api/aircraft/v2/ the api-auth header works too)\",\"code\":\"key-missing\",...,\"free\":\"a free key takes a minute, commercial use allowed\",...}"
+  },
+  "data": {
+    "license": {
+      "name": "CC BY-SA 4.0",
+      "spdx": "CC-BY-SA-4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution_required": true,
+      "commercial_use": "allowed"
+    },
+    "coverage": {
+      "geographic": "Worldwide, following about 3,200 volunteer receivers (45% Europe, 41% North America)",
+      "temporal": "Live; free keys also get the last 7 days of observed flights and tracks"
+    },
+    "update_frequency": "realtime"
+  },
+  "agent_notes": "Radius is in kilometres on /v2 and in nautical miles on /api/aircraft/v2. Add ?fields=light for a smaller answer. Credit line: Flight data: FlyItalyADSB (flyitalyadsb.com), CC BY-SA 4.0. The whole world in one request needs the paid Pro plan.",
+  "caveats": [
+    "A key is mandatory; the unauthenticated call returns 401.",
+    "Coverage follows the volunteer receivers, so oceans and remote areas are thin.",
+    "Self-serve plans are best effort, without an SLA.",
+    "Redistributing the data in real time as an API or feed needs a written agreement."
+  ],
+  "status": "active",
+  "verification": {
+    "last_verified": "2026-12-27",
+    "http_status": 401,
+    "with_key": false,
+    "notes": "Example executed without a key. CORS headers read from the preflight response."
+  },
+  "related": [
+    "adsb-lol",
+    "adsb-fi",
+    "opensky-network"
+  ],
+  "added": "2026-12-27"
+}
